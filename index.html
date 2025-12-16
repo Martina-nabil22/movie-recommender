@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender 🎬</title>
+</head>
+<body>
+
+<h1>🎬 Movie Recommender</h1>
+
+<form action="/recommend" method="post">
+    <input type="text" name="movie" placeholder="Enter movie name" required>
+    <button type="submit">Recommend</button>
+</form>
+
+{% if results %}
+    <h2>Recommendations for "{{ movie }}":</h2>
+    <ul>
+        {% for rec in results %}
+            <li>
+                <strong>{{ rec.title }}</strong>
+                (Rating: {{ rec.vote_average }})
+            </li>
+        {% endfor %}
+    </ul>
+
+{% elif movie %}
+    <p>No recommendations found.</p>
+{% endif %}
+
+</body>
+</html>
